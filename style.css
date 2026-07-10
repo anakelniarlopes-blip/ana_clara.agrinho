@@ -1,0 +1,297 @@
+/* ==========================================================================
+   1. DESIGN SYSTEM & VARIÁVEIS (Customização de Layout e Cores)
+   ========================================================================== */
+:root {
+    --primary: #0f4c81;
+    --primary-light: #1b75bc;
+    --secondary: #f5b041;
+    --background: #f8f9fa;
+    --surface: #ffffff;
+    --text: #2c3e50;
+    --text-muted: #7f8c8d;
+    
+    --font-main: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --radius: 8px;
+    --transition: all 0.3s ease;
+    
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 2rem;
+    
+    --base-font-size: 100%;
+}
+
+/* ==========================================================================
+   2. ALTO CONTRASTE (Acessibilidade Visual)
+   ========================================================================== */
+body.high-contrast {
+    --primary: #ffff00;
+    --primary-light: #ffff80;
+    --secondary: #ffffff;
+    --background: #000000;
+    --surface: #121212;
+    --text: #ffffff;
+    --text-muted: #dddddd;
+}
+
+body.high-contrast .btn-primary {
+    background-color: var(--primary);
+    color: #000000;
+    border: 2px solid var(--text);
+}
+
+body.high-contrast .vnl-table th {
+    background-color: var(--primary);
+    color: #000;
+}
+
+body.high-contrast .vnl-table td {
+    border-bottom: 1px solid var(--text);
+}
+
+/* ==========================================================================
+   3. ESTILOS GLOBAIS & ACESSIBILIDADE
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: var(--base-font-size);
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    transition: background-color var(--transition), color var(--transition);
+}
+
+.section-padding {
+    padding: 4rem var(--spacing-md);
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+    font-size: 2rem;
+}
+
+.accessibility-bar {
+    background-color: #222;
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.accessibility-bar button {
+    background: #444;
+    color: #fff;
+    border: none;
+    padding: 0.4rem 0.8rem;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.accessibility-bar button:hover,
+.accessibility-bar button:focus {
+    background-color: var(--secondary);
+    color: #000;
+}
+
+/* Cabeçalho */
+.main-header {
+    background-color: var(--surface);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--spacing-md);
+    gap: var(--spacing-md);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+    color: var(--primary);
+}
+
+.logo span { color: var(--secondary); }
+
+.main-nav ul {
+    display: flex;
+    list-style: none;
+    gap: var(--spacing-md);
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   4. SEÇÕES E COMPONENTES (Mobile-First)
+   ========================================================================== */
+
+/* Hero */
+.hero-section {
+    background: linear-gradient(rgba(15, 76, 129, 0.85), rgba(15, 76, 129, 0.95)), url('https://images.unsplash.com/photo-1592656094270-b99b50b57fa5?w=1200') center/cover no-repeat;
+    color: white;
+    text-align: center;
+    padding: 6rem var(--spacing-md);
+}
+
+.btn-primary {
+    display: inline-block;
+    background-color: var(--secondary);
+    color: #000;
+    padding: 0.8rem 1.6rem;
+    text-decoration: none;
+    border-radius: var(--radius);
+    font-weight: bold;
+    margin-top: var(--spacing-md);
+}
+
+/* TABELA VNL (Customização de Grid/Tabela Responsiva) */
+.table-responsive {
+    overflow-x: auto;
+    max-width: 800px;
+    margin: 0 auto;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.vnl-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--surface);
+    text-align: left;
+}
+
+.vnl-table th, 
+.vnl-table td {
+    padding: var(--spacing-md);
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.vnl-table th {
+    background-color: var(--primary);
+    color: white;
+    font-weight: 600;
+}
+
+.vnl-table tbody tr:hover {
+    background-color: rgba(15, 76, 129, 0.05);
+}
+
+/* Cards Grid (Modalidades) */
+.cards-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* 1 Coluna em Mobile */
+    gap: var(--spacing-lg);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    background-color: var(--surface);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    border-top: 4px solid var(--primary);
+}
+
+/* Carrossel (Fundamentos) */
+.carousel-container {
+    max-width: 600px;
+    margin: 0 auto;
+    overflow: hidden;
+    position: relative;
+}
+
+.carousel {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.carousel-item {
+    min-width: 100%;
+    box-sizing: border-box;
+    padding: var(--spacing-lg);
+    background-color: var(--surface);
+    text-align: center;
+    border-radius: var(--radius);
+}
+
+.carousel-controls {
+    display: flex;
+    justify-content: space-between;
+    margin-top: var(--spacing-md);
+}
+
+.carousel-controls button {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: var(--spacing-sm) var(--spacing-md);
+    cursor: pointer;
+    border-radius: var(--radius);
+}
+
+/* Rodapé */
+.main-footer {
+    background-color: #222;
+    color: #fff;
+    text-align: center;
+    padding: var(--spacing-lg);
+    margin-top: var(--spacing-lg);
+}
+
+/* ==========================================================================
+   5. ANIMAÇÃO SCROLL REVEAL
+   ========================================================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   6. MEDIA QUERIES (Responsividade para Desktop)
+   ========================================================================== */
+@media (min-width: 768px) {
+    .header-container {
+        flex-direction: row;
+        justify-content: space-between;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    
+    /* Configuração de colunas do grid modificada para telas maiores */
+    .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .section-padding {
+        padding: 6rem var(--spacing-lg);
+    }
+}

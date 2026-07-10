@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VôleiHub | VNL e Fundamentos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="accessibility-bar" role="complementary" aria-label="Ferramentas de Acessibilidade">
+        <button id="btn-contrast" aria-label="Alternar Alto Contraste">Contraste</button>
+        <button id="btn-font-increase" aria-label="Aumentar tamanho do texto">A+</button>
+        <button id="btn-font-decrease" aria-label="Diminuir tamanho do texto">A-</button>
+    </div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#" class="logo" aria-label="VôleiHub - Home">Vôlei<span>Hub</span></a>
+            <nav class="main-nav" aria-label="Navegação Principal">
+                <ul>
+                    <li><a href="#vnl-classificacao">Classificação VNL</a></li>
+                    <li><a href="#modalidades">Modalidades</a></li>
+                    <li><a href="#fundamentos">Fundamentos</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section" aria-label="Introdução">
+            <div class="hero-content reveal">
+                <h1>A Elite do Vôlei Mundial</h1>
+                <p>Acompanhe a tabela da VNL, as modalidades olímpicas e os fundamentos que movem as quadras.</p>
+                <a href="#vnl-classificacao" class="btn-primary">Ver Classificação</a>
+            </div>
+        </section>
+
+        <section id="vnl-classificacao" class="section-padding reveal" aria-labelledby="vnl-title">
+            <h2 id="vnl-title" class="section-title">Classificação Geral - VNL</h2>
+            <div class="table-responsive">
+                <table class="vnl-table" role="grid">
+                    <thead>
+                        <tr>
+                            <th scope="col">Posição</th>
+                            <th scope="col">Seleção</th>
+                            <th scope="col">Pontos</th>
+                            <th scope="col">Vitórias</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vnl-table-body">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="modalidades" class="section-padding reveal" aria-labelledby="modalidades-title">
+            <h2 id="modalidades-title" class="section-title">Modalidades Oficiais</h2>
+            <div id="modalidades-grid" class="cards-grid">
+                </div>
+        </section>
+
+        <section id="fundamentos" class="section-padding reveal" aria-labelledby="fundamentos-title">
+            <h2 id="fundamentos-title" class="section-title">Fundamentos Básicos</h2>
+            
+            <div class="carousel-container">
+                <div class="carousel" id="carousel-track" role="region" aria-live="polite" aria-label="Carrossel de Fundamentos">
+                    </div>
+                
+                <div class="carousel-controls">
+                    <button id="carousel-prev" aria-label="Slide anterior">❮ Voltar</button>
+                    <button id="carousel-next" aria-label="Próximo slide">Avançar ❯</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 VôleiHub. Estatísticas da VNL baseadas na temporada corrente. WCAG Acessível.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
